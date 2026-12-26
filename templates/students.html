@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>ניהול תלמידים</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.rtl.min.css">
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-dark bg-primary mb-4">
+        <div class="container">
+            <span class="navbar-brand">מערכת ניהול תלמידים ומטלות</span>
+            <div class="d-flex align-items-center text-white">
+                <span class="ms-3">שלום, {{ session.get("teacher_name", "מורה") }}</span>
+                <a href="{{ url_for('logout') }}" class="btn btn-outline-light btn-sm">התנתק</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card p-4 shadow-sm mb-4">
+            <h5 class="mb-3">הוספת תלמיד חדש</h5>
+            <form action="{{ url_for('add_student') }}" method="POST" class="row g-3">
+                <div class="col-md-4">
+                    <input type="text" name="name" class="form-control" placeholder="שם מלא" required>
+                </div>
+                <div class="col-md-3">
+                    <input type="text" name="grade_class" class="form-control" placeholder="כיתה (לדוגמה: י׳2)" required>
+                </div>
+                <div class="col-md-3">
+                    <input type="text" name="phone" class="form-control" placeholder="מספר טלפון" required>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-success w-100">הוסף תלמיד</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="card p-4 shadow-sm">
+            <h5 class="mb-3">רשימת תלמידים</h5>
+            {% if students %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>שם התלמיד</th>
+                            <th>כיתה</th>
+                            <th>טלפון</th>
+                            <th>מטלות</th>
+                            <th>פעולות</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for student in students %}
+                        <tr>
+                            <td><strong>{{ student.name }}</strong></td>
+                            <td>{{ student.grade_class }}</td>
+                            <td>{{ student.phone }}</td>
+                            <td>{{ student.assignments|length }}</td>
+                            <td>
+                                <a href="{{ url_for('student_detail', student_id=student.id) }}" class="btn btn-primary btn-sm">
+                                    פרטי תלמיד ומטלות
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="text-muted mb-0">עדיין לא נוספו תלמידים למערכת.</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
