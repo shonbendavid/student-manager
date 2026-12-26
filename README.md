@@ -4,7 +4,7 @@
 
 קישור למערכת
 
-• כתובת האתר: [הדבק כאן את הקישור מ-Render]
+• כתובת האתר: https://student-manager-xh14.onrender.com
 • שים לב: האתר מתארח בשרת חינמי של Render, ולכן הטעינה הראשונה עלולה לקחת כ-30 שניות.
 
 פרטי התחברות לבדיקה
@@ -12,32 +12,26 @@
 • שם: ישראל ישראלי
 • תעודת זהות: 123456789
 
-טכנולוגיות
+טכנולוגיות שנבחרו
 
-• Python + Flask: ניהול צד השרת והניתוב (Routing).
-• SQLAlchemy: עבודה מול מסד הנתונים (ORM).
-• PostgreSQL (Neon): מסד נתונים מרוחק לשמירה קבועה של הנתונים.
-• HTML, Jinja2, Bootstrap 5 (RTL): ממשק משתמש רספונסיבי מותאם לעברית.
-• Render + Gunicorn: אחסון והרצת השרת בסביבת ייצור.
+בפרויקט בחרתי להשתמש ב-Python עם Flask לצד השרת, מכיוון שמדובר בפריימוורק קל ומהיר שמתאים בדיוק למערכת בסדר גודל כזה ומאפשר ניהול ברור של נתיבים (Routing) והתחברות מבוססת Session.
+לעבודה מול מסד הנתונים השתמשתי ב-SQLAlchemy (ORM) שמחובר למסד נתונים מסוג PostgreSQL המתארח בענן של Neon, כדי להבטיח שהנתונים נשמרים בצורה קבועה ונגישים מכל מקום.
+בצד הלקוח השתמשתי בתבניות Jinja2 יחד עם Bootstrap 5 (RTL) כדי לבנות ממשק נקי, רספונסיבי ומותאם לעברית מימין לשמאל ללא צורך בתהליכי Build מורכבים, והעליתי את המערכת לאוויר באמצעות Render עם שרת Gunicorn.
 
 הפעלה מקומית
 
 1. שכפול הפרויקט וכניסה לתיקייה:bash
-git clone <repo-url>
+git clone https://github.com
 cd student-manager
-השתמש בקוד בזהירות.
 2. יצירה והפעלה של סביבה וירטואלית:bash
 python -m venv venv
 venv\Scripts\activate
-השתמש בקוד בזהירות.
 (ב-Linux/Mac יש להריץ source venv/bin/activate)
 3. התקנת תלויות:bash
 pip install -r requirements.txt
-השתמש בקוד בזהירות.
 4. יצירת קובץ .env בתיקייה הראשית (לפי .env.example) והגדרת המשתנים:env
 DATABASE_URL="your_postgresql_url"
 SECRET_KEY="random_secret_key"
-השתמש בקוד בזהירות.
 5. הרצת האפליקציה:bash
 python app.py
 השתמש בקוד בזהירות.
